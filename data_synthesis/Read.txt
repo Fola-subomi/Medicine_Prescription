@@ -1,0 +1,262 @@
+## 📌 Overview
+
+One of the major challenges in building a prescription verification system is the lack of publicly available datasets containing **fake medical prescriptions**. Most available datasets only contain genuine prescriptions, making it difficult to train a robust fraud detection model.
+
+To solve this problem, this project implements a **synthetic data generation pipeline** that creates realistic fake prescriptions from genuine prescription images.
+
+The goal of the synthesis process is to simulate real-world prescription tampering while preserving the visual characteristics of authentic medical documents.
+
+---
+
+# 🧠 Data Synthesis Workflow
+
+```text
+Dataset 1 ┐
+          ├── Merge → Genuine Dataset
+Dataset 2 ┘
+                ↓
+      Synthetic Fake Generation
+                ↓
+        Final Training Dataset
+         ├── genuine/
+         └── fake/
+```
+
+---
+
+# 📂 Multi-Dataset Integration
+
+Two separate prescription datasets were merged into a single unified dataset.
+
+This improves:
+
+* Data diversity
+* Layout variability
+* Generalization capability
+* Robustness against overfitting
+
+All original prescription images were labeled as:
+
+```text
+genuine/
+```
+
+---
+
+# 🔥 Synthetic Fake Generation
+
+For every genuine prescription image, multiple fake variants were generated automatically using computer vision techniques.
+
+The fake generation process was designed to mimic realistic prescription fraud scenarios.
+
+---
+
+# ✂️ 1. Letterhead Cropping
+
+A portion of the top region of the prescription was randomly removed.
+
+## Purpose
+
+Many forged prescriptions:
+
+* Remove hospital branding
+* Omit official headers
+* Use cropped templates
+
+## Effect
+
+This teaches the model to detect:
+
+* Missing institutional information
+* Structural inconsistencies
+
+---
+
+# ✏️ 2. Prescription Text Manipulation
+
+Synthetic dosage and prescription edits were introduced using realistic overlays.
+
+Examples:
+
+* `5000mg`
+* `10x daily`
+* `2 tabs x 10`
+
+The text placement was randomized within regions where prescriptions are typically written.
+
+## Improvements for Realism
+
+To simulate handwritten-like edits:
+
+* Dark gray “ink-like” colors were used
+* Slight positional jitter was introduced
+* Variable font thickness and scaling were applied
+* Text was blended into the original image
+
+## Purpose
+
+This simulates:
+
+* Dosage tampering
+* Prescription modification
+* Fraudulent edits
+
+---
+
+# 🔄 3. Geometric Distortion
+
+Random image rotation was applied.
+
+## Purpose
+
+Simulates:
+
+* Scanned prescriptions
+* Mobile camera captures
+* Misaligned documents
+
+---
+
+# 🌗 4. Brightness Variation
+
+Brightness levels were randomly adjusted.
+
+## Purpose
+
+Simulates:
+
+* Different lighting conditions
+* Poor scanning environments
+* Camera exposure variations
+
+---
+
+# 🧽 5. Blur Application
+
+Gaussian blur was applied after modifications.
+
+## Purpose
+
+This helps:
+
+* Blend synthetic edits naturally
+* Reduce artificial sharpness
+* Simulate low-quality scans
+
+---
+
+# 🎯 6. Noise Injection
+
+Random image noise was added.
+
+## Purpose
+
+Simulates:
+
+* Compression artifacts
+* Scanner noise
+* Camera sensor imperfections
+
+This prevents the model from overfitting to overly clean images.
+
+---
+
+# 📦 Final Dataset Structure
+
+After synthesis, the dataset was organized into:
+
+```text
+final_dataset/
+│
+├── genuine/
+│   ├── original_image_1.jpg
+│   ├── original_image_2.jpg
+│
+├── fake/
+│   ├── fake_variant_1.jpg
+│   ├── fake_variant_2.jpg
+```
+
+---
+
+# 🧪 Why Synthetic Data Was Necessary
+
+Obtaining real forged prescriptions is:
+
+* Difficult
+* Privacy-sensitive
+* Legally restricted
+
+Synthetic data generation allowed the project to:
+
+* Create controlled fraud scenarios
+* Increase dataset size
+* Improve model robustness
+* Simulate real-world tampering patterns
+
+---
+
+# 🚀 Benefits of the Data Synthesis Pipeline
+
+## ✅ Improved Generalization
+
+The model learns to detect subtle inconsistencies instead of memorizing layouts.
+
+---
+
+## ✅ Increased Dataset Diversity
+
+Multiple fake variants per image significantly expand the dataset.
+
+---
+
+## ✅ Better Fraud Detection
+
+The synthesized manipulations simulate realistic prescription fraud techniques.
+
+---
+
+## ✅ Reduced Overfitting
+
+Noise, blur, and brightness variations improve robustness.
+
+---
+
+# 📊 Resulting Training Strategy
+
+The final training dataset contained:
+
+* Genuine prescriptions from merged datasets
+* Multiple synthesized fake variants for each image
+
+This balanced approach enabled the deep learning model to learn:
+
+* Structural authenticity
+* Tampering indicators
+* Visual inconsistencies
+* Layout abnormalities
+
+---
+
+# 🔮 Future Improvements
+
+Potential future upgrades to the synthesis pipeline include:
+
+* Handwriting-aware generation
+* Signature manipulation
+* Stamp simulation
+* GAN-based fake generation
+* Context-aware dosage editing
+* Hospital-specific template synthesis
+
+---
+
+# 🧠 Summary
+
+The data synthesis pipeline transformed limited real prescription data into a significantly larger and more diverse dataset by generating realistic fake prescriptions through:
+
+* Structural manipulation
+* Semantic tampering
+* Visual distortions
+* Image blending techniques
+
